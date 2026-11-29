@@ -17,7 +17,7 @@ This repository showcases my practical experience in data analysis, data visuali
 
 | Project | Tools | Status |
 |---|---|---|
-| Excel Data Analysis | Excel | Upcoming |
+| Excel Data Analysis | Excel | Ongoing |
 | SQL Data Analysis | SQL | Upcoming |
 | Data Visualization Dashboard | Power BI | Upcoming |
 | Exploratory Data Analysis | Python | Upcoming |
