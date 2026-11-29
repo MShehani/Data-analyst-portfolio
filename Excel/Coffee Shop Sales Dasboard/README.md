@@ -2,11 +2,13 @@ Coffee Shop Sales Performance Analysis (Excel Dashboard)
 
 An interactive Excel sales performance dashboard designed to analyze transaction patterns, revenue drivers, and customer behavior across multiple coffee shop locations.
 
-Dashboard Preview
+Dashboard Preview:
+
 ![Coffee Shop Sales Dashboard](dashboard_preview.png)
 
 
-Business Problem & Objectives
+Business Problem & Objectives:
+
 The management of a multi-location coffee shop chain required visibility into their retail operations to optimize inventory, streamline staffing, and drive revenue growth. 
 
 Key Business Questions:
@@ -47,6 +49,6 @@ Handling a large dataset (140,000+ rows) without slowing down Excel performance.
 Learning how to connect multiple Pivot Tables to a single Slicer using Report Connections.
 Designing a clean, uncluttered visual layout with a custom coffee-themed color palette.
 
-## 👤 Author
-* **Madhushika Shehani**  
-* Aspiring Data Analyst
+Author
+D.M.Shehani
+Aspiring Data Analyst
