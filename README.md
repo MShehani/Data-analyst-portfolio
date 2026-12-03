@@ -43,9 +43,10 @@ Data-analyst-portfolio/
 ---
 
  Connect With Me
+ 
   GitHub:[github.com/MShehani](https://github.com/MShehani)
+  
   LinkedIn:www.linkedin.com/in/madhushika-shehani-b9531130b
+  
   Email:madushikashehani824@gmail.com
 
-* **LinkedIn:** *(Add your LinkedIn profile URL here)*
-* **Email:** *(Add your email address here)*
