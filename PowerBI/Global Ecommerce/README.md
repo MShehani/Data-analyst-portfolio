@@ -1,63 +1,75 @@
-# 🌐 Global E-Commerce Retail Analytics & RFM Segmentation (Python + MySQL + Power BI)
+# 🛒 Global E-Commerce Retail Analytics & RFM Segmentation (Capstone Project)
 
-An end-to-end **Data Analytics Capstone Project** built on **541,909 real-world e-commerce transactions** (`2010–2011`). This project demonstrates a complete industry workflow: **Python** for large-scale data cleaning and RFM customer segmentation, **MySQL** for relational storage and cohort/window-function analysis, and **Power BI** for a multi-page executive dashboard with Star Schema modeling, Time Intelligence DAX, and Drill-through.
+An end-to-end **Data Analytics Capstone Project** combining **Python (Data Cleaning & RFM Modeling)**, **MySQL (Relational Database & Advanced SQL)**, and **Power BI (Interactive Star-Schema Dashboard)** to analyze online retail transactions, uncover revenue drivers, and segment customers for targeted retention strategies.
 
 ---
 
-## 🖼️ Dashboard Previews
+## 📊 Executive Summary & Key Metrics
+- **Raw Dataset:** 541,909 transactions → **Cleaned Dataset:** **392,692** valid transactions
+- **Total Revenue:** **\$8,887,208.89 (\$8.89M)**
+- **Unique Customers:** **4,338**
+- **Average Order Value (AOV):** **\$479.56**
+- **Geographic Reach:** Multi-country retail sales led by the **United Kingdom (\$7.29M)**
 
-### 1. Executive Sales Overview (Power BI)
+---
+
+## 🛠️ Tech Stack & Architecture
+1. **Python (`Pandas`, `NumPy`, `Matplotlib`, `Seaborn`):**
+   - Removed missing `CustomerID` records, cancelled invoices (`C` prefix), and invalid quantities/prices.
+   - Engineered `TotalPrice` (`Quantity * UnitPrice`) and built an **RFM (Recency, Frequency, Monetary)** scoring model (`1–5` quantiles) to classify 4,338 customers into 5 actionable segments.
+2. **MySQL (`02_mysql_setup_and_load.sql`, `03_advanced_sql_analysis.sql`):**
+   - Designed normalized tables and bulk-loaded 392,692 transaction rows + 4,338 customer segment rows.
+   - Performed **Month-over-Month (MoM) Revenue Growth** analysis using `LAG()` window functions and **Cohort Retention Analysis** using CTEs.
+3. **Power BI (`Global_Ecommerce_Capstone.pbix`):**
+   - Built a **Star Schema** data model (`Calendar` dimension table + `cleaned_retail` fact table + `rfm_customer_segments` dimension table).
+   - Created custom **DAX measures** (`Total Revenue`, `Total Orders`, `Unique Customers`, `Avg Order Value`, `Prev Year Revenue`, `YoY Growth %`).
+   - Designed a **3-page interactive report** with custom navigation buttons, slicers (`Year`, `Segment`), and **Drill-Through** capability.
+
+---
+
+## 🖥️ Dashboard Preview
+
+### 1. Executive Sales Dashboard
 ![Executive Sales Dashboard](executive_sales_preview.png)
 
-### 2. RFM Customer Segmentation (Power BI & Python)
+### 2. RFM Customer Segmentation
 ![RFM Segments Dashboard](rfm_segments_preview.png)
 
----
-
-## 🔄 End-to-End Architecture
-```text
-Raw Messy CSV (541,909 rows)
-   │
-   ▼  Stage 1: Python (Google Colab — Pandas, Matplotlib, Seaborn)
-   • Removed 149,217 messy/cancelled/missing-ID rows → 392,692 clean rows
-   • Engineered RFM (Recency, Frequency, Monetary) scores for 4,338 customers
-   │
-   ▼  Stage 2: SQL (MySQL — global_ecommerce)
-   • Bulk loaded clean tables with indexes
-   • Wrote CTEs, Window Functions (LAG, RANK, DENSE_RANK, SUM OVER), & Cohort Retention
-   │
-   ▼  Stage 3: Power BI (3-Page Interactive Report)
-   • Star Schema (Calendar + cleaned_retail + rfm_customer_segments)
-   • Time Intelligence DAX (YoY Growth %, Prev Year Revenue), World Map, Scatter Plot, & Drill-through
-```
+### 3. Country Performance (Drill-Through Details)
+![Country Details Dashboard](country_details_preview.png)
 
 ---
 
-## 🔍 Key Business Insights
-* **Pareto Principle in Action (RFM):** Just **797 `Champions` (18.4% of customers)** generate **$4,897,939.91 (55.11% of total $8.89M revenue)**, averaging **11.32 orders** and **8.02 days** recency.
-* **Loyal Base & Retention Risk:** **1,191 `Loyal Customers`** contribute **27.61% ($2.45M)**, while **859 `At Risk` customers ($640K)** have not purchased in ~181 days on average.
-* **Seasonal Peak:** Revenue and order volume surge sharply from **September through November** ahead of the holiday season.
-* **Geographic Concentration:** The **United Kingdom** dominates total revenue, followed by **Netherlands, EIRE, Germany, and France**.
+## 💡 Key Business Insights & Recommendations
+
+### 1. Revenue Concentration & Seasonality
+- **Q4 Peak:** Revenue surges sharply from **September to November**, peaking in **November** ahead of the holiday season, before dropping in December.
+- **Geographic Dominance:** The **United Kingdom** generates **\$7.29M (~82% of total revenue)** across **17K orders**, followed by **Netherlands, EIRE, Germany, France, and Australia**.
+- **Recommendation:** Concentrate Q4 inventory and ad spend in September–November, and run localized expansion campaigns in top-performing EU markets (Netherlands, Germany, France).
+
+### 2. RFM Customer Segmentation Insights
+| Segment | Customers | Total Revenue | Avg Order Value |
+| :--- | :---: | :---: | :---: |
+| **Champions** | 797 | \$4,897,939.91 | \$542.71 |
+| **Loyal Customers** | 1,191 | \$2,453,967.03 | \$409.68 |
+| **At Risk** | 859 | \$640,147.79 | \$370.46 |
+| **Potential Loyalists** | 665 | \$499,604.37 | \$518.80 |
+| **Lost / Hibernating** | 826 | \$395,549.79 | \$478.87 |
+
+- **Pareto Effect:** **Champions** represent only **18.4%** of customers (797) but drive **55.1% (\$4.90M)** of total revenue with the highest AOV (**\$542.71**).
+- **High-Value Churn Risk:** **At Risk** customers (859) previously spent **\$640K+** — winning back even 20% of them unlocks **\$128K+** in recoverable revenue.
+- **Recommendation:**
+  - **Champions:** Offer VIP early access and loyalty rewards (no heavy discounting needed).
+  - **At Risk:** Trigger automated win-back email campaigns with time-limited incentives.
+  - **Potential Loyalists:** Cross-sell high-margin items using their strong AOV (\$518.80).
 
 ---
 
-## 💡 Actionable Business Recommendations
-1. **VIP Retention Program:** Provide early access, free shipping, or loyalty perks to the **797 `Champions`** who drive **55.1% of revenue**.
-2. **Win-Back Campaign:** Target the **859 `At Risk` customers** with personalized time-limited discount vouchers before they churn into `Lost / Hibernating`.
-3. **Q4 Inventory Scaling:** Pre-stock top-performing products (e.g., *Paper Craft Little Birdie*, *Regency Cakestand 3 Tier*, *White Hanging Heart T-Light Holder*) before the **September–November** surge.
-
----
-
-## 📁 Project Files
-* `01_Data_Cleaning_and_RFM_Segmentation.ipynb` — Python notebook for data cleaning, RFM scoring, and visualization.
-* `02_mysql_setup_and_load.sql` — MySQL schema & bulk `LOAD DATA INFILE` script.
-* `03_advanced_sql_analysis.sql` — 6 advanced SQL queries (KPIs, MoM Growth `LAG`, RFM Share `SUM OVER`, Top-N `RANK`, and Monthly Cohort Retention).
-* `Global_Ecommerce_Capstone.pbix` — 3-page Power BI Desktop workbook (`Executive Sales`, `RFM Segments`, `Country Details` Drill-through).
-* `rfm_segmentation_chart.png` — Python RFM distribution chart.
-* `executive_sales_preview.png` & `rfm_segments_preview.png` — Power BI dashboard screenshots.
-
----
-
-## 👤 Author
-* **Madhushika Shehani**  
-* Aspiring Data Analyst
+## 📁 Repository Structure
+- `01_Data_Cleaning_and_RFM_Segmentation.ipynb` — Python data cleaning, EDA, and RFM segmentation notebook
+- `02_mysql_setup_and_load.sql` — MySQL database & table setup script
+- `03_advanced_sql_analysis.sql` — MoM growth (`LAG`) & Cohort Retention SQL queries
+- `rfm_customer_segments.csv` — Customer-level RFM scores and segments (4,338 rows)
+- `rfm_segmentation_chart.png` — Python visualization of RFM segments
+- `Global_Ecommerce_Capstone.pbix` — Interactive 3-page Power BI dashboard
+- `executive_sales_preview.png` / `rfm_segments_preview.png` / `country_details_preview.png` — Dashboard previews
